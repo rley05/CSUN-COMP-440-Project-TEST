@@ -1,7 +1,5 @@
-class panels {
-    
     //ControlPanel is the HTML for the control panel state, ie the options bar at the top.
-    static ControlPanel() {
+    function ControlPanel() {
         return (
             <section style={styles.optionsPanel} className="control-panel">
                 
@@ -26,7 +24,7 @@ class panels {
     }
         
     //MenuPanel is the HTML for the menu state
-    static MenuPanel() {
+    function MenuPanel() {
         resetLoginText();
         return (
             <section style={styles.menuPanel} className="menu-panel">
@@ -42,7 +40,7 @@ class panels {
         );
     }
     
-    static LoginPanel() {
+    function LoginPanel() {
         return (
             <form onSubmit={handleSubmitLogin}>
                 <section style={styles.menuPanel} className="login-panel">
@@ -73,7 +71,7 @@ class panels {
         );
     }
     
-    static LoggedInUserPanel() {
+     function LoggedInUserPanel() {
         return (
             //TODO make a better way of remembering the current user than using userinput.username, which is cleared on every form submission.
             // TODO ^ This would require cookies
@@ -88,7 +86,7 @@ class panels {
         );
     }
     
-    static CreateAccountPanel() {
+    function CreateAccountPanel() {
         return (                
             <form onSubmit={handleSubmitCreateAccount}>
                 <section style={styles.menuPanel} className="CreateAccount-panel">
@@ -177,7 +175,7 @@ class panels {
         );
     }
     
-    static ListItemPanel() {
+    function ListItemPanel() {
         return (
             <form onSubmit={handleListItem}>
                 <section style={styles.menuPanel} className="ListItem-panel">
@@ -226,7 +224,7 @@ class panels {
         );
     }
     
-    static UpdatePricePanel() {
+     function UpdatePricePanel() {
         return (
             <form onSubmit={handleUpdatePrice}>
                 <section style={styles.menuPanel} className="UpdatePrice-panel">
@@ -269,7 +267,7 @@ class panels {
         );
     }
     
-    static AddCategoryPanel() {
+    function AddCategoryPanel() {
         const categoriesList = items.findCategoriesByProduct(pressedButtonID).join("\n");
         return (
             <form onSubmit={handleAddCat}>
@@ -290,7 +288,7 @@ class panels {
         );
     }
     
-    static RemoveCategoryPanel() {
+    function RemoveCategoryPanel() {
         const categoriesList = items.findCategoriesByProduct(pressedButtonID).join("\n");
         return (
             <form onSubmit={handleRemoveCat}>
@@ -311,7 +309,7 @@ class panels {
         );
     }
     
-    static ViewItemPanel() {
+    function ViewItemPanel() {
         const localItem = items.getProductByID(pressedButtonID)
         const categoriesList = items.findCategoriesByProduct(pressedButtonID).join("\n");
         console.log("found categories of item: ", categoriesList);
@@ -339,7 +337,7 @@ class panels {
         );
     }
     
-    static ViewYourItemPanel() {
+    function ViewYourItemPanel() {
         let localItem = items.getProductByID(pressedButtonID)
         const categoriesList = items.findCategoriesByProduct(pressedButtonID).join("\n");
         return (
@@ -369,7 +367,7 @@ class panels {
     }
 
     //TODO: item purchase tied to each item page
-    static PurchaseItemPanel() {
+    function PurchaseItemPanel() {
         return (
             <section style={styles.menuPanel} className="PurchaseItem-panel">
 
@@ -381,7 +379,7 @@ class panels {
     }
 
     //TODO: needs to display all items
-    static ViewItemsPanel() {
+    function ViewItemsPanel() {
         const buttonList = popbuttionListWithItems();
         return (
             <section style={styles.menuPanel} className="ViewItems-panel">
@@ -396,7 +394,7 @@ class panels {
         );
     }
     
-    static ReviewItemPanel() {
+    function ReviewItemPanel() {
         return (
             <form onSubmit={handleReview}>
                 <section style={styles.menuPanel} className="ReviewItem-panel">
@@ -432,7 +430,7 @@ class panels {
         );
     }
     
-    static ViewReviewPanel() {
+    function ViewReviewPanel() {
         let localReview = reviews.getReview(pressedButtonID, reviewForm.poster)
         return (
             <section style={styles.menuPanel} className="View-Review-panel">
@@ -452,7 +450,7 @@ class panels {
         );
     }
     
-    static ViewReviewsPanel() {
+    function ViewReviewsPanel() {
         const revList = popRevList();
         return (
             <section style={styles.menuPanel} className="ViewReviews-panel">
@@ -478,7 +476,3 @@ class panels {
         );
     }
     
-}
-
-window.panels = panels;
-globalThis.panels = panels;
