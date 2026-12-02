@@ -885,12 +885,7 @@ function Form() {
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
-                <p1>{ try { 
-                    funcQ1().split(",").map(items => <li>{items}</li>);
-                    } catch (error){
-                        console.error(error);
-                        }
-                    } </p1>
+                <p1 style={styles.subtitle}>{funcQ1().split(",").map(items => <li>{items}</li>);}</p1>
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
