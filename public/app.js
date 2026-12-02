@@ -946,17 +946,17 @@ function Form() {
     }
         
     function Q3Panel() {
-        const Q3UserList = Q3Input === null ? null : Q3Input.length>0 ? Q3Input.map(person => (<li key={person.username}>{}</li>)) : <li>No items found</li>;
+        const Q3itemList = Q3Input === null ? null : Q3Input.length>0 ? Q3Input.map(q3item => (<li key={q3item.itemID}>{q3item.title}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ3}>
                 <section style={styles.menuPanel} className="Q3-panel">
-                    {itemList && <ul style={styles.subtitle}>{itemList}</ul>}
+                    {Q3itemList && <ul style={styles.subtitle}>{Q3itemList}</ul>}
                     <h2 style={styles.title}>Advanced Query 3</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
                             Category: <input
                                 name="username"
-                                value={Q3Form.cat}
+                                value={Q3Form.username}
                                 onChange={updateQ3Form}
                                 />
                         </label>
