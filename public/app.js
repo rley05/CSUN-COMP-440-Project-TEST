@@ -885,6 +885,7 @@ function Form() {
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
+                <p>{funcQ1().map(items => <li>{items}</li>)}</p>
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
@@ -895,7 +896,7 @@ function Form() {
                                 />
                         </label>
                         </section>
-                        <button style={styles.playButton}onClick={() => {funcQ1().map((items) => <ul>{<li>{items}</li>}</ul> );console.log(Q1Form.cat);}}>Search</button>
+                        <button style={styles.playButton}onClick={() => {setActiveIndex(State.Q1)}}>Search</button>
                     <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
@@ -1366,6 +1367,7 @@ function Form() {
     function handleUpdateQ1(e) {
     }
     function funcQ1() {
+        if(Q1Form.cat==null){return ''}
         return items.findHighestPriceByCategory(Q1Form.cat);
     }
     function handleUpdateQ2(e) {
