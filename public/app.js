@@ -880,7 +880,7 @@ function Form() {
                   //  <label for="cat">Category:</label><br>
                    // <input type="text" id="cat" name="cat"><br>
                 //</form>
-    function Q1Panel(e) {
+    function Q1Panel() {
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
@@ -894,13 +894,15 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {handleUpdateQ1(e)}}>Search</button>
+                    <button type="submit" style={styles.playButton}onClick={() => {(handleitemList().map((items)=>{<li>{items}</li>})}}>Search</button>
                 </section>
-                <button type="submit" style={styles.playButton}onClick={setActiveIndex(State.userPage)}>Back</button>
+                <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
             </form>
         );
     }
 
+    //let returnList = itemList.map(items=><li>{items}</li>);
+    // 
     function Q2Panel() {
         return (
             <form onSubmit={handleUpdateQ2}>
@@ -1104,7 +1106,6 @@ function Form() {
         );
     }
 
-    //TODO: needs to display all items
     function ViewItemsPanel() {
         const buttonList = popbuttionListWithItems();
         return (
@@ -1363,8 +1364,7 @@ function Form() {
 
     function handleUpdateQ1(e) {
         let itemList = items.findHighestPriceByCategory(e);
-        let returnList = itemList.map(items=><li>{items}</li>);
-        return returnList;
+        return itemList;
     }
     function handleUpdateQ2(e) {
         
