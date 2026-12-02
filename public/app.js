@@ -882,7 +882,7 @@ function Form() {
                 //</form>
                         //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
     function Q1Panel() {
-        const itemList = [];
+        let itemList = [];
         try{
         itemList = funcQ1().split(",").map(items => <li>{items}</li>);
         } catch(error){
