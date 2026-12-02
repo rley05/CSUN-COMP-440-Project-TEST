@@ -354,8 +354,8 @@ function Form() {
         setQ2Form(event.target.value);
     }
 
-        const updateQ3Form = (event) => {
-        setQ3Form({username : event.target.value});
+    const updateQ3Form = (event) => {
+        setQ3Form({ username : event.target.value });
     }
     
     const updateQ4Form = (event) => {
@@ -954,7 +954,7 @@ function Form() {
                     <h2 style={styles.title}>Advanced Query 3</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
-                            Category: <input
+                            Username: <input
                                 name="username"
                                 value={Q3Form.username}
                                 onChange={updateQ3Form}
