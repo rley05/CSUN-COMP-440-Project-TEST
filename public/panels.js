@@ -246,7 +246,7 @@
         );
     }
     
-    static AdvancedQueriesPanel() {
+    function AdvancedQueriesPanel() {
         return (
             <section style={styles.menuPanel} className="AdvancedQueries-panel">
 
