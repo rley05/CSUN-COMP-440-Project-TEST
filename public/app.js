@@ -1366,9 +1366,7 @@ function Form() {
 
     }
     function funcQ1() {
-        Q1Form.cat=category;;
-        let itemList = items.findHighestPriceByCategory(category);
-        return itemList;
+        return items.findHighestPriceByCategory(Q1Form.cat);
     }
     function handleUpdateQ2(e) {
         
