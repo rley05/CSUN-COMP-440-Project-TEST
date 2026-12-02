@@ -882,7 +882,7 @@ function Form() {
                 //</form>
     function Q1Panel() {
         return (
-            <form onSubmit={handleUpdateQ1}>
+            <form>
                 <section style={styles.menuPanel} className="Q1-panel">
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
@@ -894,7 +894,7 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {handleitemList().map((items)=>{<li>{items}</li>})}}>Search</button>
+                    <button type="submit" style={styles.playButton}onClick={() => {handleUpdateQ1().map((items)=>{<li>{items}</li>})}}>Search</button>
                 </section>
                 <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
             </form>
@@ -1363,7 +1363,8 @@ function Form() {
     }
 
     function handleUpdateQ1(e) {
-        let itemList = items.findHighestPriceByCategory(e);
+        Q1Form.cat=category;;
+        let itemList = items.findHighestPriceByCategory(category);
         return itemList;
     }
     function handleUpdateQ2(e) {
