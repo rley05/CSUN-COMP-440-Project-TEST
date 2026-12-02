@@ -21,10 +21,6 @@ let listItemInput = {
 
 let itemList = [];
 
-const Q1Input = {
-    cat: ''
-}
-
 // #region functions-tools
 //performs math operation on NNNpx format strings by unpacking the int, performing the operation, and repacking it.
 function pxStringHandler(pxVal, operation) {
@@ -285,6 +281,7 @@ function Form() {
     const [Q1Form, setQ1Form] = React.useState({
         cat: ''
     })
+    const [Q1Input, setQ1Input] = React.useState(null)
     const [Q2Form, setQ2Form] = React.useState({
         catX: '',
         catY: '',
@@ -346,7 +343,7 @@ function Form() {
     //#region dropdown menu functions
 
     const updateQ1Form = (event) => {
-        setQ1Form(event.target.value);
+        setQ1Form(cat: event.target.value);
     }
     
     const updateQ2Form = (event) => {
@@ -891,7 +888,7 @@ function Form() {
 
 
         try{
-        itemList = funcQ1().map(iteratedItems => <li>{iteratedItems}</li>);
+        itemList = Q1Input.map(product => <li key={product.itemID}>{product.title} - Price: {product.price}</li>);
         } catch(error){
             console.log(error);
         }
@@ -903,14 +900,14 @@ function Form() {
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
                             Category: <input
-                                cat="cat"
+                                name="cat"
                                 value={Q1Form.cat}
                                 onChange={updateQ1Form}
                                 />
                         </label>
                         </section>
-                        <button style={styles.playButton}onClick={() => {setActiveIndex(State.Q1)}}>Search</button>
-                    <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
+                        <button type="submit" style={styles.playButton}>Search</button>
+                    <button type="button" style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
         );
@@ -1379,11 +1376,7 @@ function Form() {
 
     function handleUpdateQ1(e) {
         e.preventDefault();
-        Q1Input.cat=Q1Form.cat;
-    }
-    function funcQ1() {
-        //if(Q1Form.cat==null){return {''}}
-        return items.findHighestPriceByCategory(Q1Input.cat);
+        setQ1Input(findHighestPriceByCategory(Q1Form.cat.trim()));
     }
     function handleUpdateQ2(e) {
         
