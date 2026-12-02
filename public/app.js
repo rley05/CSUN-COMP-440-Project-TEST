@@ -894,7 +894,8 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=><li>{items}</li>); setActiveIndex(State.Q1)}}>Search</button>
+                        <p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}}</li></p>
+                        <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=><li>{items}</li>)}}>Search</button>
                     <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
@@ -1363,7 +1364,6 @@ function Form() {
     }
 
     function handleUpdateQ1(e) {
-
     }
     function funcQ1() {
         return items.findHighestPriceByCategory(Q1Form.cat);
