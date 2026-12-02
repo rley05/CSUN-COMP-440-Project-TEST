@@ -215,7 +215,7 @@ class items {
         // display the most expensive item(s) in each category
         // if multiple items have the same highest price, display all of them
         const selectStmt = window.db.prepare(
-            `SELECT p.* FROM Products p WHERE p.itemID IN (SELECT * FROM CategoryRelations WHERE categoryName = ?)`
+            `SELECT * FROM Products WHERE itemID IN (SELECT * FROM CategoryRelations WHERE categoryName = ?)`
         );
         selectStmt.run([category]);
         const products = [];
