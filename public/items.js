@@ -215,7 +215,18 @@ class items {
         // display the most expensive item(s) in each category
         // if multiple items have the same highest price, display all of them
         const selectStmt = window.db.prepare(
-            `SELECT itemID FROM Products WHERE itemID IN ((SELECT MAX(price) FROM Products) AND (SELECT itemID FROM CategoryRelations WHERE categoryName = ?))`
+           // `SELECT itemID FROM Products WHERE itemID IN ((SELECT MAX(price) FROM Products) AND (SELECT itemID FROM CategoryRelations WHERE categoryName = ?))`
+           'SELECT p.* 
+           FROM Products p 
+           JOIN CategoryRelations cr ON cr.itemID = p.itemID 
+           WHERE cr.categoryName = ? 
+               AND p.price = ( 
+                   SELECT MAX(p2.price)
+                   FROM Products p2
+                   JOIN CategoryRelations cr2 ON cr2.itemID = p2.itemID
+                   WHERE cr2.categoryName = ?
+                )
+           ORDER BY p.itemID'
         );
         selectStmt.run([category, category]);
         const products = [];
@@ -249,8 +260,7 @@ class items {
         // Given a date entered by the user, display the user(s) who posted the largest number of items on that date.
         // display all users if there is a tie
         const selectStmt = window.db.prepare(
-           // 'SELECT MAX(y.num) FROM (SELECT COUNT(*) as num FROM Products WHERE datePosted = ?) y'
-           'SELECT p.* FROM Products p JOIN CategoryRelations cr ON cr.itemID = p.itemID WHERE cr.categoryName = ? AND p.price = (SELECT MAX(p2.price) FROM Products p2 JOIN CategoryRelations cr2 on cr2.itemID = p2.itemID WHERE cr2.categoryName = ?) ORDER BY p.itemID'
+           'SELECT MAX(y.num) FROM (SELECT COUNT(*) as num FROM Products WHERE datePosted = ?) y'
         )
         selectStmt.bind([date]);
         const products = [];
