@@ -951,7 +951,7 @@ function Form() {
             <form onSubmit={handleUpdateQ3}>
                 <section style={styles.menuPanel} className="Q3-panel">
                     {itemList && <ul style={styles.subtitle}>{itemList}</ul>}
-                    <h2 style={styles.title}>Advanced Query 1</h2>
+                    <h2 style={styles.title}>Advanced Query 3</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
                             Category: <input
