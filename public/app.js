@@ -872,8 +872,8 @@ function Form() {
                         <label>
                             Category: <input
                                 cat="category"
-                                value={}
-                                onChange={}
+                                value={updateQ1}
+                                onChange={updateQ1Form}
                                 />
                         </label>
                         </section>
