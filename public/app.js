@@ -882,10 +882,16 @@ function Form() {
                 //</form>
                         //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
     function Q1Panel() {
+        const itemList = [];
+        try{
+        itemList = funcQ1().split(",").map(items => <li>{items}</li>);
+        } catch(error){
+            console.log(error);
+        }
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
-                <p1 style={styles.subtitle}>{funcQ1().split(",").map(items => <li>{items}</li>);}</p1>
+                <p1 style={styles.subtitle}>{itemList}</p1>
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
