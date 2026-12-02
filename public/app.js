@@ -19,6 +19,8 @@ let listItemInput = {
     //Other qualifiers are automatically assigned
 }
 
+let itemList = [];
+
 const Q1Input = {
     cat: ''
 }
@@ -886,12 +888,11 @@ function Form() {
                 //</form>
                         //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
     function Q1Panel() {
-        let itemList = [];
-        //try{
+        try{
         itemList = funcQ1().map(items => <li>{items}</li>);
-       // } catch(error){
-      //      console.log(error);
-       // }
+        } catch(error){
+            console.log(error);
+        }
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
