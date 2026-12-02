@@ -946,7 +946,7 @@ function Form() {
     }
         
     function Q3Panel() {
-        const Q3itemList = Q3Input === null ? null : Q3Input.length>0 ? Q3Input.map(q3item => (<li key={q3item.itemID}>{q3item.title}</li>)) : <li>No items found</li>;
+        const Q3itemList = Q3Input === null ? null : Q3Input.length>0 ? Q3Input.map(q3item => (<li key={q3item.itemID}>{q3item.title} - {q3item.description}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ3}>
                 <section style={styles.menuPanel} className="Q3-panel">
