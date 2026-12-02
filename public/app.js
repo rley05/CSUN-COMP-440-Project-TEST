@@ -1,4 +1,4 @@
-//errorText holds a string that diplayed when a failed screen transition happens 
+//Text Lines that need to be remembered across states
 let errorText = "Error: no matching state";
 
 //userInput is an object that holds the user input for later use
@@ -18,7 +18,7 @@ let listItemInput = {
     price: '',
     //Other qualifiers are automatically assigned
 }
-//const bcrypt = require('bcrypt');
+
 // #region functions-tools
 //performs math operation on NNNpx format strings by unpacking the int, performing the operation, and repacking it.
 function pxStringHandler(pxVal, operation) {
@@ -202,20 +202,26 @@ const styles = {
 const State = {
     menu: 0,
     login: 1,
-    validLogin: 2,
-    invalidLogin: 3,
-    createAccount: 4,
-    listItem: 5, //list new item
-    purchaseItem: 6,
-    reviewItem: 7,
-    viewItems: 8, //view all listed items
-    failurePage: 9, //page in event of any type of error when viewing other pages
-    testState1: 10,
-    testState2: 11
+    userPage: 2,
+    createAccount: 3,
+    listItem: 4, //list new item
+    viewItems: 5,
+    viewItem: 6,
+    viewYourItem: 7,
+    updateItemPrice: 8,
+    addCatToItem: 10,
+    removeCatFromItem: 11,
+    purchaseItem: 12,
+    reviewItem: 13,
+    viewReviews: 14,
+    viewReview: 15,
+    failurePage: 16, //page in event of any type of error when viewing other pages
+    advancedQueries: 17
 }
 
 //#region item functions
-    let itemIDCounter = 0;
+    //due to the 4 pregen products
+    let itemIDCounter = 4;
 
     function getNextItemID() {
         itemIDCounter++;
@@ -226,23 +232,22 @@ const State = {
 //form is the funtion that index actually runs
 function Form() {
 
+    //#region area for react.usestates 
     //creates the activeindex variable for controlling the states for the single page
     const [activeIndex, setActiveIndex] = React.useState(State.menu);
-    const [pressedButtonID, setPressedButtonID] = React.useState(null);
-
-    //move this part on actual integration
-    const changePressedButtonId = (newId) => {
-        setPressedButtonId(newId);
-        setActiveIndex(State.buttonTestPress);
+    function SAIBasedOnItemOwnerShip(buttonID){
+        const currentItem = items.getProductByID(buttonID);
+        if(currentItem.seller == userInput.username)
+        {
+            setActiveIndex(State.viewYourItem);
+        }else{
+            setActiveIndex(State.viewItem);        }
     };
-
-    const buttonList = [
-        { id: 1, label: 'Button 1', onClick: () => {changePressedButtonId(1);} },
-        { id: 2, label: 'Button 2', onClick: () => {changePressedButtonId(2);} },
-        { id: 3, label: 'Button 3', onClick: () => {changePressedButtonId(3);} },
-    ];
-    
-    
+    const [pressedButtonID, setPressedButtonID] = React.useState(null);
+    const [loginText, setLoginText] = React.useState("Please input username and password");
+    function resetLoginText(){
+        setLoginText("Please input username and password");
+    }
     const [loginForm, setLoginForm] = React.useState({
         usernameInput: '',
         passwordInput: '',
@@ -252,12 +257,64 @@ function Form() {
         emailInput: '',
         phoneInput: ''
     });
-
     const [itemForm, setItemForm] = React.useState({
         title: '',
         description: '',
-        price: ''
+        price: '',
+        categories: '',
     });
+    const [reviewForm, setReviewForm] = React.useState({
+        itemID: '',
+        poster: '',
+        revTitle: '',
+        revText: '',
+        rating: ''
+    })
+    const [updatePrice, setNewPrice] = React.useState('');
+    const [changeCat, setNewCat] = React.useState('');
+    //#endregion
+
+    //#region dynamic button Stuff
+    //needs to be here bc setActiveIndex
+    function popbuttionListWithItems(){
+        const buttons =[];
+        const selectStmt = window.db.prepare(
+            `SELECT * FROM Products`
+        );
+        const products = [];
+        while (selectStmt.step()) {
+            const product = selectStmt.getAsObject();
+            products.push(product);
+            buttons.push({id: product.itemID, label: product.title, onClick: () => {setPressedButtonID(product.itemID); SAIBasedOnItemOwnerShip(product.itemID);}});
+        }
+        selectStmt.free();
+        return buttons;
+    };
+
+    function popRevList(){
+        const buttons =[];
+        const selectStmt = window.db.prepare(
+            `SELECT * FROM Reviews`
+        );
+        const reviews = [];
+        while (selectStmt.step()) {
+            const review = selectStmt.getAsObject();
+            reviews.push(review);
+            buttons.push({
+                id: `${review.itemID}:${review.poster}`,
+                label: review.revText,
+                onClick: () => {
+                    setPressedButtonID(review.itemID);
+                    setReviewForm((prev) => ({ ...prev, poster: review.poster }));
+                    setActiveIndex(State.viewReview);
+                }
+            });
+        }
+        selectStmt.free();
+        return buttons;
+    };
+
+    //#endregion
 
     //#region dropdown menu functions
     const [isOpen, setIsOpen] = React.useState(false);
@@ -281,6 +338,23 @@ function Form() {
             [name]: value
         }));
     }
+
+    const updateRevForm = (event) => {
+        const { name, value } = event.target;
+
+        setReviewForm((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+    };
+
+    const updatePriceForm = (event) => {
+        setNewPrice(event.target.value);
+    };
+
+    const updateSetCat = (event) => {
+        setNewCat(event.target.value);
+    };
     //#endregion
 
     //content is a variable that holds the content to be returned so it can be passed into appshell once
@@ -304,19 +378,11 @@ function Form() {
                 </React.Fragment>
             );
         break;
-        case State.validLogin:
+        case State.userPage:
             content = (
                 <React.Fragment>
                 <ControlPanel></ControlPanel>
-                <ValidLoginPanel></ValidLoginPanel>
-                </React.Fragment>
-            );
-        break;
-        case State.invalidLogin:
-            content = (
-                <React.Fragment>
-                <ControlPanel></ControlPanel>
-                <InvalidLoginPanel></InvalidLoginPanel>
+                <LoggedInUserPanel></LoggedInUserPanel>
                 </React.Fragment>
             );
         break;
@@ -336,13 +402,85 @@ function Form() {
                 </React.Fragment>
             );
         break;
-        case State.testState1:
+        case State.viewItems:
             content = (
                 <React.Fragment>
                 <ControlPanel></ControlPanel>
-                <ButtonListTestPanel></ButtonListTestPanel>
+                <ViewItemsPanel></ViewItemsPanel>
                 </React.Fragment>
             );
+        break;
+        case State.viewItem:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewItemPanel></ViewItemPanel>
+                </React.Fragment>
+            );
+        break;
+                case State.viewItems:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewItemsPanel></ViewItemsPanel>
+                </React.Fragment>
+            );
+        break;
+        case State.viewReview:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewReviewPanel></ViewReviewPanel>
+                </React.Fragment>
+            );
+        break;
+        case State.viewReviews:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewReviewsPanel></ViewReviewsPanel>
+                </React.Fragment>
+            );
+        break;
+        case State.advancedQueries:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewAdvancedQueriesPanel></ViewAdvancedQueriesPanel>
+                </React.Fragment>
+            );
+        break;
+        case State.viewYourItem:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                <ViewYourItemPanel></ViewYourItemPanel>
+                </React.Fragment>
+            );
+        break;
+        case State.updateItemPrice:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                {UpdatePricePanel()}
+                </React.Fragment>
+            );
+        break;
+        case State.addCatToItem:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                {AddCategoryPanel()}
+                </React.Fragment>
+            );  
+        break;    
+        case State.removeCatFromItem:
+            content = (
+                <React.Fragment>
+                <ControlPanel></ControlPanel>
+                {RemoveCategoryPanel()}
+                </React.Fragment>
+            );  
         break;
         case State.purchaseItem:
             content = (
@@ -352,27 +490,11 @@ function Form() {
                 </React.Fragment>
             );
         break;
-        case State.testState2:
-            content = (
-                <React.Fragment>
-                <ControlPanel></ControlPanel>
-                <ButtonTestPressPanel></ButtonTestPressPanel>
-                </React.Fragment>
-            );
-        break;
         case State.reviewItem:
             content = (
                 <React.Fragment>
                 <ControlPanel></ControlPanel>
-                <ReviewItemPanel></ReviewItemPanel>
-                </React.Fragment>
-            );
-        break;
-        case State.viewItems:
-            content = (
-                <React.Fragment>
-                <ControlPanel></ControlPanel>
-                <ViewItemsPanel></ViewItemsPanel>
+                {ReviewItemPanel()}
                 </React.Fragment>
             );
         break;
@@ -398,304 +520,104 @@ function Form() {
  
     //#region functions for the different states.
 
-    //ControlPanel is the HTML for the control panel state, ie the options bar at the top.
-    function ControlPanel() {
-        return (
-            <section style={styles.optionsPanel} className="control-panel">
-                
-                {activeIndex !== State.menu && (
-                    <button style={styles.backButton} onClick={() => {setActiveIndex(State.menu)}}>Return</button>
-                )}
+    
 
-                <div style={styles.settingsWrapper}>
-                    <button style={styles.settingsButton} onClick={toggleDropdown}>Settings</button>
+    //#region logging in portion
 
-                    {/* TODO make this do the things when visual update is started*/}
-                    {isOpen && (
-                        <ul style={styles.menuStyle}>
-                            <li style={styles.itemStyle} onClick={() => setIsOpen(false)}>Action 1</li>
-                            <li style={styles.itemStyle} onClick={() => setIsOpen(false)}>Action 2</li>
-                            <li style={styles.itemStyle} onClick={() => setIsOpen(false)}>Action 3</li>
-                        </ul>
-                    )}
-                </div>
-            </section>
-        );
+
+
+
+    //#endregion
+
+    //#region items panels
+
+    function handleListItem(e) {
+        e.preventDefault();
+        const title = sanitizeInput(itemForm.title);
+        const description = sanitizeInput(itemForm.description);
+        const price = Number(itemForm.price);
+        const categories = itemForm.categories
+            .split(",")
+            .map((category) => sanitizeInput(category.trim()))
+            .filter(Boolean);
+        if (!title || !description || itemForm.price === '' || !Number.isFinite(price)) {
+            console.log("cannot add item, one or more null input: ", itemForm);
+            return;
+        }
+
+        const addedItemID = items.addProduct(title, description, userInput.username, price, categories);
+        if (addedItemID === null) {
+            return;
+        }
+
+        setItemForm({ title: '', description: '', price: '', categories: '' });
+        setActiveIndex(State.userPage);
     }
 
-    //MenuPanel is the HTML for the menu state
-    function MenuPanel() {
-        return (
-            <section style={styles.menuPanel} className="menu-panel">
 
-                <h2 style={styles.title}>Menu</h2>
 
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.login)}}>Login</button>
+    function handleUpdatePrice(e) {
+        e.preventDefault();
 
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.createAccount)}}>create account</button>
-
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.testState1)}}>Button list test</button>
-            </section>
-        );
+        const price = Number(updatePrice);
+        if (updatePrice === '' || !Number.isFinite(price)) {
+            console.log("cannot update price, NaN", updatePrice);
+            return;
+        }
+        items.updateProdPrice(pressedButtonID, price);
+        setNewPrice('');
+        setActiveIndex(State.userPage);
     }
 
-    function ButtonListTestPanel() {
-        let addedItem = items.addProduct("Test Product", "This is a test product description.", "Test Seller", 19.99, ["Category1", "Category2"]);
-        console.log("Added item with ID:", addedItem);
-        return (
-            <section style={styles.menuPanel} className="button-list-test-panel">
-                <h2 style={styles.title}>added item with ID: {addedItem}</h2>
-            </section>
-        );
-    }
-    function ButtonTestPressPanel() {
-        return (
-            <section style={styles.menuPanel} className="button-test-press-panel">
-                <h2 style={styles.title}>Button {pressedButtonId} Pressed!</h2>               
 
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.menu)}}>Return to Menu</button>
-            </section>
-        );           
+    function handleAddCat(e) {
+        e.preventDefault();
+        items.assignSingleCategoryToProduct(pressedButtonID, changeCat);
+        setNewCat('');
+        setActiveIndex(State.userPage);
     }
 
-    function LoginPanel() {
-        return (
-            <form onSubmit={handleSubmitLogin}>
-                <section style={styles.menuPanel} className="login-panel">
 
-                    <h2 style={styles.title}>Temp Login Page</h2>
-
-                    <label>
-                        Username: <input
-                            name="usernameInput"
-                            value={loginForm.usernameInput}
-                            onChange={updateLoginForm}
-                        />
-                    </label>
-
-                    <label>
-                        Password: <input
-                            name="passwordInput"
-                            type="password"
-                            value={loginForm.passwordInput}
-                            onChange={updateLoginForm}
-                        />
-                    </label>
-
-                    <button type="submit" style={styles.playButton}onClick={() => {
-                    }}>Login</button>
-                </section>
-            </form>
-        );
+    function handleRemoveCat(e) {
+        e.preventDefault();
+        const tempCat = sanitizeInput(changeCat);
+        items.removeCatProdRelation(pressedButtonID, tempCat);
+        setNewCat('');
+        setActiveIndex(State.userPage);
     }
 
-    function ValidLoginPanel() {
-        return (
-            //TODO make a better way of remembering the current user than using userinput.username, which is cleared on every form submission.
-            // TODO ^ This would require cookies
-            <section style={styles.menuPanel} className="ValidLogin-panel">
 
-                <h2 style={styles.title}>Logged in as {userInput.username}</h2>
+    //#endregion
+    
+    
+    //#region reviews
 
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.listItem)}}>List New Item</button>
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.reviewItem)}}>Review an Item</button>
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.viewitems)}}>Browse Items</button>
-
-            </section>
-        );
+    function handleReview(e){
+        e.preventDefault();
+        setReviewForm(pressedButtonID, loginForm.usernameInput, reviewForm.revTitle, reviewForm.revText, reviewForm.rating);
+        ClearForm();
     }
 
-    function InvalidLoginPanel() {
-        return (
-            <section style={styles.menuPanel} className="InvalidLogin-panel">
-
-                <h2 style={styles.title}>Temp incorrect login Page</h2>
-
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.login)}}>login again</button>
-
-            </section>
-        );
+    function handleRevSubmit()
+    {
+        reviewForm.itemID = pressedButtonID;
+        reviewForm.poster = userInput.username;
+        console.log(reviewForm);
+        if(!reviewForm.itemID || !reviewForm.poster || !reviewForm.revTitle || !reviewForm.revText || !reviewForm.rating)
+        {
+            console.log("cannot add review, one or more null input: ", reviewForm);
+            setActiveIndex(State.reviewItem);
+        }else{
+        reviews.addReview(reviewForm.itemID, reviewForm.poster, sanitizeInput(reviewForm.revTitle), sanitizeInput(reviewForm.revText), Number(sanitizeInput(reviewForm.rating)));
+        setActiveIndex(State.userPage);}
     }
 
-    function CreateAccountPanel() {
-        return (                
-            <form onSubmit={handleSubmitCreateAccount}>
-                <section style={styles.menuPanel} className="CreateAccount-panel">
-                    <h2 style={styles.title}>Create Account</h2>
-                        <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-                            <label>
-                                Username: <input
-                                    name="usernameInput"
-                                    value={loginForm.usernameInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-                                <section>   </section>
-                            <label>
-                                Password: <input
-                                    name="passwordInput"
-                                    type="password"
-                                    value={loginForm.passwordInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
 
-                                <section>   </section>
+    //#endregion
 
-                            <label>
-                                Confirm Password: <input
-                                    name="confirmPasswordInput"
-                                    type="password"
-                                    value={loginForm.confirmPasswordInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-
-                                <section>   </section>
-                                
-
-                            <label>
-                                First Name: <input
-                                    name="firstNameInput"
-                                    value={loginForm.firstNameInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-
-                                <section>   </section>
-                                
-
-                            <label>
-                                Last Name: <input
-                                    name="lastNameInput"
-                                    value={loginForm.lastNameInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-
-                                <section>   </section>
-                                
-
-                            <label>
-                                Email: <input
-                                    name="emailInput"
-                                    type="email"
-                                    value={loginForm.emailInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-
-                                <section>   </section>
-                                
-
-                            <label>
-                                Phone Number: <input
-                                    name="phoneInput"
-                                    type="tel"
-                                    value={loginForm.phoneInput}
-                                    onChange={updateLoginForm}
-                                />
-                            </label>
-
-                                <section>   </section>
-                                
-                        </section>
-                    <button type="submit" style={styles.playButton}>Create Account</button>
-                </section>
-            </form> 
-
-        );
-    }
-
-    function ListItemPanel() {
-        return (
-            //TODO: fill out form
-            <form onSubmit={handleListItem}>
-                <section style={styles.menuPanel} className="ListItem-panel">
-                    <h2 style={styles.title}>List an Item</h2>
-                        <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-                            <label>
-                                Title: <input
-                                    name="title"
-                                    type="text"
-                                    value={itemForm.usernameInput}
-                                    onChange={updateItemForm}
-                                 />
-                             </label>
-                                <section>   </section>
-                            <label>
-                                Description: <input
-                                    name="description"
-                                    type="text"
-                                    value={itemForm.description}
-                                    onChange={updateItemForm}
-                                />
-                            </label>
-                                <section>   </section>
-                            <label>
-                                Price: <input
-                                    name="price"
-                                    type="number"
-                                    value={itemForm.price}
-                                    onChange={updateItemForm}
-                                />
-                            </label>
-                            <section>   </section>
-                    </section>
-                    <button type="submit" style={styles.playButton}>List Item</button>
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.validLogin)}}> home </button>
-                    </section>
-                </form>    
-        );
-    }
-
-    //TODO: item purchase tied to each item page
-    function PurchaseItemPanel() {
-        return (
-            <section style={styles.menuPanel} className="PurchaseItem-panel">
-
-                <h2 style={styles.title}>Purchase [item name]</h2>
-
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.validLogin)}}>Add to Cart</button>
-            </section>
-        );
-    }
-
-    //TODO: input to give review details and button to submit to DB
-    function ReviewItemPanel() {
-        return (
-            <section style={styles.menuPanel} className="ReviewItem-panel">
-
-                <h2 style={styles.title}>Review [item name]</h2>
-
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.validLogin)}}></button>
-            </section>
-        );
-    }
-
-    //TODO: needs to display all items
-    function ViewItemsPanel() {
-        return (
-            <section style={styles.menuPanel} className="ViewItems-panel">
-
-                <h2 style={styles.title}>Currently Listed Items</h2>
-
-            </section>
-        );
-    }
-    //TODO: this is just in case something goes wrong, probably not necessary
-    function FailurePanel() {
-        return (
-            <section style={styles.menuPanel} className="Failure-panel">
-
-            <h2 style={styles.title}>Something went wrong :/</h2>
-            <button style={styles.playButton} onClick={() => {setActiveIndex(State.menu)}}>Home</button>
-            </section>
-        );
-    }
     function sanitizeInput(input) {
-        //TODO implement input sanitization logic here
-        return input;
+        const format = /[!@#$%^&*()_+-=[]{};':"\|,.<>\/?]+/;
+        return input.replace(format, '');
     }
 
     function ClearForm() {
@@ -710,13 +632,13 @@ function Form() {
         });
     }
 
+    //#region handler
     function handleSubmitLogin(e) {
         e.preventDefault();
 
         userInput.username = sanitizeInput(loginForm.usernameInput);
         userInput.password = sanitizeInput(loginForm.passwordInput);
 
-        console.log('Submitted login values:', userInput);
         handleLogin();
         ClearForm();
     }
@@ -732,11 +654,10 @@ function Form() {
         userInput.email = sanitizeInput(loginForm.emailInput);
         userInput.phone = sanitizeInput(loginForm.phoneInput);
 
-        console.log('Submitted create account values:', userInput);
         let result = handleCreateAccount();
         ClearForm();
         if (result === "Account created successfully") {
-            setActiveIndex(State.validLogin);
+            setActiveIndex(State.userPage);
         } else {
             setActiveIndex(State.createAccount);
         }
@@ -744,11 +665,12 @@ function Form() {
 
     async function  handleLogin(){
         let loginSuccess = await account.CheckLogin(userInput.username, userInput.password);
-        console.log('Login success: ', loginSuccess);
         if(loginSuccess == true){
-            setActiveIndex(State.validLogin);
+            resetLoginText();
+            setActiveIndex(State.userPage);
         } else {
-            setActiveIndex(State.invalidLogin);
+            setLoginText("Invalid Input, try again.");
+            setActiveIndex(State.login);
         }
     }
 
@@ -762,17 +684,6 @@ function Form() {
             userInput.email,
             userInput.phone
         );
-        console.log('Create account result:', createAccountSuccess);
         return createAccountSuccess;
-    }
-
-    function handleListItem(e) {
-        let listItemSuccess = item.addProduct(
-            listItemInput.title,
-            listItemInput.description,
-            listItemInput.price
-        );
-        console.log('List item result:', listItemSuccess)
-        return listItemSuccess;
     }
 }
