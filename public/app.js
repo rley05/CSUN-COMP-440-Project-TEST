@@ -887,11 +887,7 @@ function Form() {
     function Q1Panel() {
 
 
-        try{
-        itemList = Q1Input.map(product => <li key={product.itemID}>{product.title} - Price: {product.price}</li>);
-        } catch(error){
-            console.log(error);
-        }
+        itemList = Q1Input === null ? null : Q1Input.length>0 ? Q1Input.map(product => (<li key={product.itemID}>{product.title} - Price: {product.price}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
