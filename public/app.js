@@ -894,7 +894,7 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=><li>{items}</li>)}}>Search</button>
+                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=><li>{items}</li>); setActiveIndex(State.Q1)}}>Search</button>
                     <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
