@@ -340,7 +340,7 @@ function Form() {
     //#region dropdown menu functions
 
     const updateQ1Form = (event) => {
-        const { cat } = event.target;
+        const { cat, value } = event.target;
 
         setQ1Form((prev) => ({
             ...prev,
@@ -899,7 +899,7 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=>{<li>{items}</li>})}}>Search</button>
+                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=><li>{items}</li>)}}>Search</button>
                     <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
