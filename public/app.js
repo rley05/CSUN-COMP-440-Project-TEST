@@ -887,11 +887,11 @@ function Form() {
     function Q1Panel() {
 
 
-        itemList = Q1Input === null ? null : Q1Input.length>0 ? Q1Input.map(product => (<li key={product.itemID}>{product.title} - Price: {product.price}</li>)) : <li>No items found</li>;
+        const itemList = Q1Input === null ? null : Q1Input.length>0 ? Q1Input.map(product => (<li key={product.itemID}>{product.title} - Price: {product.price}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
-                <p1 style={styles.subtitle}>{itemList}</p1>
+                    {itemList && <ul style={styles.subtitle}>{itemList}</ul>
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
