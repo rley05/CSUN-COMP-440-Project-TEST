@@ -340,24 +340,19 @@ function Form() {
     //#region dropdown menu functions
 
     const updateQ1Form = (event) => {
-        const { cat, value } = event.target;
-
-        setQ1Form((prev) => ({
-            ...prev,
-            [cat]: value
-        }));
+        setQ1Form(event.target.value);
     }
     
     const updateQ2Form = (event) => {
-        setQ2Form(event.target.value)
+        setQ2Form(event.target.value);
     }
 
         const updateQ3Form = (event) => {
-        setQ3Form(event.target.value)
+        setQ3Form(event.target.value);
     }
     
     const updateQ4Form = (event) => {
-        setQ4Form(event.target.value)
+        setQ4Form(event.target.value);
     }
     
     const [isOpen, setIsOpen] = React.useState(false);
@@ -1368,7 +1363,7 @@ function Form() {
     }
 
     function handleUpdateQ1(e) {
-        setActiveIndex(State.Q1);
+
     }
     function funcQ1() {
         Q1Form.cat=category;;
