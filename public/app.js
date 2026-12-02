@@ -343,7 +343,7 @@ function Form() {
     //#region dropdown menu functions
 
     const updateQ1Form = (event) => {
-        setQ1Form(cat: event.target.value);
+        setQ1Form({ cat : event.target.value });
     }
     
     const updateQ2Form = (event) => {
