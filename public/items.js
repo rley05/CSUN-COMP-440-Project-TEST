@@ -217,7 +217,7 @@ class items {
         const selectStmt = window.db.prepare(
             `SELECT itemID FROM Products WHERE itemID IN ((SELECT MAX(price) FROM Products) AND (SELECT itemID FROM CategoryRelations WHERE categoryName = ?))`
         );
-        selectStmt.bind([category]);
+        selectStmt.run([category]);
         const products = [];
         while (selectStmt.step()) {
             products.push(selectStmt.getAsObject());
