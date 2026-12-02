@@ -218,7 +218,7 @@ class items {
             //`SELECT p.* FROM Products p JOIN CategoryRelations cr ON cr.itemID = p.itemID WHERE cr.categoryName=? ORDER BY p.itemID`
             `SELECT * FROM CategoryRelations WHERE categoryName = ?`
         );
-        selectStmt.run([category]);
+        selectStmt.bind([category]);
         const products = [];
         while (selectStmt.step()) {
             products.push(selectStmt.getAsObject());

@@ -1372,7 +1372,7 @@ function Form() {
 
     function handleUpdateQ1(e) {
         e.preventDefault();
-        setQ1Input(items.findHighestPriceByCategory(Q1Form.cat);
+        setQ1Input(items.findHighestPriceByCategory(Q1Form.cat));
     }
     function handleUpdateQ2(e) {
         
