@@ -1368,7 +1368,7 @@ function Form() {
     }
 
     function handleUpdateQ1(e) {
-        setActiveIndex(State.Q1Form);
+        setActiveIndex(State.Q1);
     }
     function funcQ1() {
         Q1Form.cat=category;;
