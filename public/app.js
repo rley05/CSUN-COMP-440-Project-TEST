@@ -888,7 +888,7 @@ function Form() {
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
                             Category: <input
-                                cat="category"
+                                cat="cat"
                                 value={Q1Form.cat}
                                 onChange={updateQ1Form}
                                 />
