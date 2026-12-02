@@ -340,14 +340,19 @@ function Form() {
     //#region dropdown menu functions
 
     const updateQ1Form = (event) => {
-        setQ1Form(event.target.value)
+        const { cat } = event.target;
+
+        setQ1Form((prev) => ({
+            ...prev,
+            [cat]: value
+        }));
     }
     
     const updateQ2Form = (event) => {
         setQ2Form(event.target.value)
     }
-    
-    const updateQ3Form = (event) => {
+
+        const updateQ3Form = (event) => {
         setQ3Form(event.target.value)
     }
     
@@ -882,7 +887,7 @@ function Form() {
                 //</form>
     function Q1Panel() {
         return (
-            <form>
+            <form onSubmit={handleUpdateQ1}>
                 <section style={styles.menuPanel} className="Q1-panel">
                     <h2 style={styles.title}>Advanced Query 1</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
@@ -894,9 +899,9 @@ function Form() {
                                 />
                         </label>
                         </section>
-                    <button type="submit" style={styles.playButton}onClick={() => {handleUpdateQ1().map((items)=>{<li>{items}</li>})}}>Search</button>
+                    <button type="submit" style={styles.playButton}onClick={() => {funcQ1().map((items)=>{<li>{items}</li>})}}>Search</button>
+                    <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
-                <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
             </form>
         );
     }
@@ -1363,6 +1368,9 @@ function Form() {
     }
 
     function handleUpdateQ1(e) {
+        setActiveIndex(State.Q1Form);
+    }
+    function funcQ1() {
         Q1Form.cat=category;;
         let itemList = items.findHighestPriceByCategory(category);
         return itemList;
