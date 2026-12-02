@@ -888,8 +888,10 @@ function Form() {
                 //</form>
                         //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
     function Q1Panel() {
+
+
         try{
-        itemList = funcQ1().map(items => <li>{items}</li>);
+        itemList = funcQ1().map(iteratedItems => <li>{iteratedItems}</li>);
         } catch(error){
             console.log(error);
         }
