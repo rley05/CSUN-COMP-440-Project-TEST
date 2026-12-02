@@ -880,6 +880,7 @@ function Form() {
                   //  <label for="cat">Category:</label><br>
                    // <input type="text" id="cat" name="cat"><br>
                 //</form>
+                        //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
     function Q1Panel() {
         return (
             <form onSubmit={handleUpdateQ1}>
@@ -894,7 +895,6 @@ function Form() {
                                 />
                         </label>
                         </section>
-                        //<p1 styles={styles.subtitle}>{funcQ1().map(items => <li>{items}</li>}</p1>
                         <button style={styles.playButton}onClick={() => {funcQ1().map((items) => <li>{items}</li> )}}>Search</button>
                     <button style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
