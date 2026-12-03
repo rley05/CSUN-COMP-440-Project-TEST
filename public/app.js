@@ -932,6 +932,7 @@ function Form() {
         return (
             <form onSubmit={handleUpdateQ2}>
                 <section style={styles.menuPanel} className="Q2-panel">
+                    {Q2itemList && <ul style={styles.subtitle}>{Q2itemList}</ul>}
                     <h2 style={styles.title}>Advanced Query 2</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
