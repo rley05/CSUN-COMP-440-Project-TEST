@@ -65,13 +65,11 @@ class account {
         // one item must belong to category X, and the other must belong to category Y
         // two categories will be entered by the user
         // posted each category and then datePosted check after
-            //IN ((SELECT seller FROM Products GROUP BY seller HAVING COUNT(datePosted)>=2) AND (SELECT seller FROM Products WHERE seller IN
-            // (SELECT seller FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))))'
         const selectStmt = window.db.prepare(
-            `SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username WHERE p.itemID IN (SELECT itemID FROM CategoryRelations GROUP BY itemID HAVING COUNT(DISTINCT categoryName)>=2)`
+            //'SELECT * FROM Users WHERE username IN ((SELECT seller FROM Products GROUP BY seller HAVING COUNT(datePosted)>=2) AND (SELECT seller FROM Products WHERE seller IN (SELECT seller FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))))'
+            `SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username GROUP BY u.username, p.datePosted HAVING COUNT(DISTINCT p.itemID)>=2`
         );
-            // AND (categoryName=? OR categoryName=?)) '
-        //selectStmt.bind([CatX, CatY]);
+        selectStmt.bind([CatX, CatY]);
         const users = []
         while(selectStmt.step()){
             users.push(selectStmt.getAsObject());
