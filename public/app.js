@@ -359,7 +359,12 @@ function Form() {
     }
     
     const updateQ2Form = (event) => {
-        setQ2Form({ catx : event.target.value}, { caty : event.target.value});
+        const {name,value} = event.target;
+
+        setItemForm((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     }
 
     const updateQ3Form = (event) => {
@@ -1399,7 +1404,7 @@ function Form() {
     }
     function handleUpdateQ2(e) {
         e.preventDefault();
-        setQ2Input(account.findUsersPostedTwice(Q2Form.catx.trim(), Q2Form.caty.trim()));
+        setQ2Input(account.findUsersPostedTwice(Q2Form.catx, Q2Form.caty));
     }
     function handleUpdateQ3(e) {
         e.preventDefault();
