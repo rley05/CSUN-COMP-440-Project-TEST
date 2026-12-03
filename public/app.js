@@ -285,10 +285,12 @@ function Form() {
     const [Q1Input, setQ1Input] = React.useState(null);
     
     const [Q2Form, setQ2Form] = React.useState({
-        catX: '',
-        catY: '',
-        date: ''
+        catx: '',
+        caty: '',
     })
+
+    const [Q2Input, setQ2Input] = React.useState(null);
+    
     const [Q3Form, setQ3Form] = React.useState({
         username: '',
     })
@@ -357,7 +359,7 @@ function Form() {
     }
     
     const updateQ2Form = (event) => {
-        setQ2Form(event.target.value);
+        setQ2Form({ catx : event.target.value}, { caty : event.target.value});
     }
 
     const updateQ3Form = (event) => {
@@ -928,13 +930,13 @@ function Form() {
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
                             Category A: <input
-                                name="catX"
-                                value={Q2Form.catX}
+                                name="catx"
+                                value={Q2Form.catx}
                                 onChange={updateQ2Form}
                                 />
                             Category B: <input
-                                name="catY"
-                                value={Q2Form.catY}
+                                name="caty"
+                                value={Q2Form.caty}
                                 onChange={updateQ2Form}
                                 />
                         </label>
@@ -1396,7 +1398,8 @@ function Form() {
         setQ1Input(items.findHighestPriceByCategory(Q1Form.cat.trim()));
     }
     function handleUpdateQ2(e) {
-        
+        e.preventDefault();
+        setQ2Input(account.findUsersPostedTwice(Q2Form.catx.trim(), Q2Form.caty.trim()));
     }
     function handleUpdateQ3(e) {
         e.preventDefault();
