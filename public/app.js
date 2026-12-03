@@ -969,7 +969,7 @@ function Form() {
     }
     
     function Q4Panel() {
-        const Q4itemList = Q4Input === null ? null : Q4Input.length>0 ? Q4Input.map(product => (<li key={product.itemID}>{product.title} - Price: {product.price}</li>)) : <li>No items found</li>;
+        const Q4itemList = Q4Input === null ? null : Q4Input.length>0 ? Q4Input.map(Q4user => (<li key={Q4user.username}>{Q4user.username}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ4}>
                 <section style={styles.menuPanel} className="Q4-panel">
