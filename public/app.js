@@ -359,7 +359,13 @@ function Form() {
     }
     
     const updateQ2Form = (event) => {
-        setQ2Form({catx : event.target.value }, {caty : event.target.value});
+        const { name, value } = event.target;
+
+        setQ2Form((prev) => ({
+            ...prev,
+            [name]: value
+        }));
+       // setQ2Form({catx : event.target.value }, {caty : event.target.value});
     }
 
     const updateQ3Form = (event) => {
@@ -980,7 +986,7 @@ function Form() {
                     <h2 style={styles.title}>Advanced Query 4</h2>
                     <section style={{alignItems: 'flex-end', display: 'flex', flexDirection: 'column', gap: '8px'}}>
                         <label>
-                            Category: <input
+                            Date (MM/DD/YYYY): <input
                                 name="date"
                                 value={Q1Form.date}
                                 onChange={updateQ4Form}
