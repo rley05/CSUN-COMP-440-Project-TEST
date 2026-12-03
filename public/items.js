@@ -250,7 +250,7 @@ class items {
         // Given a date entered by the user, display the user(s) who posted the largest number of items on that date.
         // display all users if there is a tie
         const selectStmt = window.db.prepare(
-            'SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username WHERE (SELECT COUNT(seller) FROM Products WHERE datePosted = ?) = (SELECT MAX(y.num) FROM (SELECT COUNT(seller) as num FROM Products WHERE datePosted = ?) y) AND (u.username IN (SELECT seller FROM Products WHERE datePosted = ?))'
+            'SELECT u.*, COUNT(p.itemID) as postcount FROM Users u JOIN Products p ON p.seller = u.username GROUP BY u.username WHERE p.datePosted = ? HAVING postcount = (SELECT COUNT(*) FROM Products GROUP BY seller ORDER BY COUNT(*) DESC LIMIT 1)'            
         )
         selectStmt.bind([date]);
         const products = [];
