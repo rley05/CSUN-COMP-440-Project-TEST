@@ -920,6 +920,7 @@ function Form() {
     //let returnList = itemList.map(items=><li>{items}</li>);
     // 
     function Q2Panel() {
+        const Q2itemList = Q2Input === null ? null : Q2Input.length>0 ? Q2Input.map(q2item => (<li key={q2item.username}>{q2item.username}</li>)) : <li>No items found</li>;
         return (
             <form onSubmit={handleUpdateQ2}>
                 <section style={styles.menuPanel} className="Q2-panel">
@@ -936,14 +937,10 @@ function Form() {
                                 value={Q2Form.catY}
                                 onChange={updateQ2Form}
                                 />
-                            Date: <input
-                                date="date"
-                                value={Q2Form.date}
-                                onChagne={updateQ2Form}
-                                />
                         </label>
                         </section>
                     <button type="submit" style={styles.playButton}>Search</button>
+                    <button type="button" style={styles.playButton} onClick={() => {setActiveIndex(State.userPage)}}>Return</button>
                 </section>
             </form>
         );
