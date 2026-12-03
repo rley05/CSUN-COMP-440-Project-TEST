@@ -59,15 +59,16 @@ class account {
         }
     }
     
-    static findUsersPostedTwice(CatX, CatY, DatePosted) {
+    static findUsersPostedTwice(CatX, CatY) {
         // advanced query 2
         // find users who posted at least two different items on the same day
         // one item must belong to category X, and the other must belong to category Y
         // two categories will be entered by the user
+        // posted each category and then datePosted check after
         const selectStmt = window.db.prepare(
-            'SELECT * FROM Users WHERE username IN ((SELECT * FROM Products GROUP BY seller, itemID, datePosted HAVING COUNT(datePosted)>=2) AND (SELECT * FROM Products WHERE seller IN (SELECT * FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))'
+            'SELECT * FROM Users WHERE username IN ((SELECT seller FROM Products GROUP BY seller HAVING COUNT(datePosted)>=2) AND (SELECT seller FROM Products WHERE seller IN (SELECT seller FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))'
         );
-        selectStmt.bind([DatePosted, CatX, CatY]);
+        selectStmt.bind([CatX, CatY]);
         const users = []
         while(selectStmt.step()){
             users.push(selectStmt.getAsObject());
