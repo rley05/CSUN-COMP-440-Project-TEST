@@ -69,7 +69,7 @@ class account {
             `SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username GROUP BY u.username, p.datePosted HAVING COUNT(DISTINCT p.itemID)>=2`
         );
             //'SELECT * FROM Users WHERE username IN ((SELECT seller FROM Products GROUP BY seller HAVING COUNT(datePosted)>=2) AND (SELECT seller FROM Products WHERE seller IN (SELECT seller FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))))'
-        selectStmt.bind([CatX, CatY]);
+        //selectStmt.bind([CatX, CatY]);
         const users = []
         while(selectStmt.step()){
             users.push(selectStmt.getAsObject());
