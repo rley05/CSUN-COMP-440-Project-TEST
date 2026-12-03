@@ -359,12 +359,7 @@ function Form() {
     }
     
     const updateQ2Form = (event) => {
-        const {name,value} = event.target;
-
-        setItemForm((prev) => ({
-            ...prev,
-            [name]: value
-        }));
+        setQ2Form({catx : event.target.value }, {caty : event.target.value});
     }
 
     const updateQ3Form = (event) => {
