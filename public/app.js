@@ -353,7 +353,7 @@ function Form() {
     }
     
     const updateQ2Form = (event) => {
-        setQ2Form({event.target.value});
+        setQ2Form(event.target.value);
     }
 
     const updateQ3Form = (event) => {
