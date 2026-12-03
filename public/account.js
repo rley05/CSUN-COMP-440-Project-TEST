@@ -66,7 +66,7 @@ class account {
         // two categories will be entered by the user
         // posted each category and then datePosted check after
         const selectStmt = window.db.prepare(
-            `SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username GROUP BY u.username, p.datePosted HAVING COUNT(DISTINCT p.itemID)>=2`
+            `SELECT u.* FROM Users u JOIN Products p ON p.seller = u.username WHERE p.itemID IN (SELECT c.itemID FROM CategoryRelations c JOIN Products p2 ON p2.itemID = c.itemID GROUP BY c.itemID, c.categoryName HAVING COUNT(DISTINCT categoryName)>=2 AND (categoryName = ? OR categoryName = ?)) GROUP BY u.username, p.datePosted HAVING COUNT(DISTINCT p.itemID)>=2`
         );
             //'SELECT * FROM Users WHERE username IN ((SELECT seller FROM Products GROUP BY seller HAVING COUNT(datePosted)>=2) AND (SELECT seller FROM Products WHERE seller IN (SELECT seller FROM CategoryRelations GROUP BY itemID, categoryName HAVING COUNT(DISTINCT categoryName>=2) AND (categoryName=? OR categoryName=?))))'
         //selectStmt.bind([CatX, CatY]);
